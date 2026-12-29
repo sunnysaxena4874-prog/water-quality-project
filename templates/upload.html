@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white">Upload Sample Image</div>
+            <div class="card-body">
+                <p class="text-muted small">Note: This module accepts standard RGB imagery (JPG/PNG) and extracts surrogate features to simulate a hyperspectral analysis pipeline for demonstration purposes.</p>
+                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Select Water Image</label>
+                        <input type="file" class="form-control" name="file" required accept=".png, .jpg, .jpeg, .tiff">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Run ML Analysis</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

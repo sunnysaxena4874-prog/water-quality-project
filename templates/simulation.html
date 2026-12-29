@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-dark text-white">Live Edge-Sensor Simulation</div>
+    <div class="card-body text-center">
+        <h4 id="sim-status">Initializing...</h4>
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <h2>pH: <span id="sim-ph">--</span></h2>
+            </div>
+            <div class="col-md-6">
+                <h2>Turbidity: <span id="sim-turbidity">--</span> NTU</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    setInterval(() => {
+        fetch('/api/simulate')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('sim-ph').innerText = data.ph;
+                document.getElementById('sim-turbidity').innerText = data.turbidity;
+                
+                let statusEl = document.getElementById('sim-status');
+                statusEl.innerText = "System Status: " + data.category;
+                
+                if(data.category === 'Good') statusEl.style.color = 'green';
+                else if(data.category === 'Moderate') statusEl.style.color = 'orange';
+                else statusEl.style.color = 'red';
+            });
+    }, 3000); // Fetches new simulated data every 3 seconds
+</script>
+{% endblock %}

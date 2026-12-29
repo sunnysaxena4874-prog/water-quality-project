@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Analysis History Records</h5>
+                <a href="/upload" class="btn btn-primary btn-sm">New Analysis</a>
+            </div>
+            <div class="card-body table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Timestamp</th>
+                            <th>Image File</th>
+                            <th>pH</th>
+                            <th>Turbidity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if history and history|length > 0 %}
+                            {% for row in history %}
+                            <tr>
+                                <td>{{ row.id }}</td>
+                                <td>{{ row.timestamp }}</td>
+                                <td><code>{{ row.filename }}</code></td>
+                                <td>{{ row.ph }}</td>
+                                <td>{{ row.turbidity }} NTU</td>
+                                <td>
+                                    {% if row.category == 'Good' %} <span class="badge bg-success">Good</span>
+                                    {% elif row.category == 'Moderate' %} <span class="badge bg-warning text-dark">Moderate</span>
+                                    {% else %} <span class="badge bg-danger">Poor</span> {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">No history records found yet. Try uploading an image!</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

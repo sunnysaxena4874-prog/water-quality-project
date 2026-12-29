@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">Uploaded Image</div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='uploads/' + data.filename) }}" class="img-fluid rounded" alt="Sample">
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>ML Prediction Results</span>
+                {% if data.category == 'Good' %} <span class="badge bg-success fs-6">Classification: GOOD</span>
+                {% elif data.category == 'Moderate' %} <span class="badge bg-warning text-dark fs-6">Classification: MODERATE</span>
+                {% else %} <span class="badge bg-danger fs-6">Classification: POOR</span> {% endif %}
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6 mb-3"><strong>pH Level:</strong> {{ data.ph }}</div>
+                    <div class="col-6 mb-3"><strong>Turbidity:</strong> {{ data.turbidity }} NTU</div>
+                    <div class="col-6 mb-3"><strong>Dissolved O2:</strong> {{ data.do }} mg/L</div>
+                    <div class="col-6 mb-3"><strong>TDS:</strong> {{ data.tds }} mg/L</div>
+                    <div class="col-6 mb-3"><strong>Conductivity:</strong> {{ data.cond }} µS/cm</div>
+                    <div class="col-6 mb-3"><strong>Temperature:</strong> {{ data.temp }} °C</div>
+                </div>
+                <hr>
+                <a href="/upload" class="btn btn-outline-secondary">Analyze Another</a>
+                <button class="btn btn-outline-primary float-end" onclick="window.print()">Download Report (PDF)</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

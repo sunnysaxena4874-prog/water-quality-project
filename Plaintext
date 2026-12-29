@@ -1,0 +1,39 @@
+water_quality_project/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── generate_dataset.py
+├── train_model.py
+│
+├── database/
+│   └── (water_quality.db will be auto-generated here)
+│
+├── models/
+│   └── (trained .pkl models will be saved here)
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── uploads/
+│       └── (uploaded images will be saved here)
+│
+├── templates/
+│   ├── base.html
+│   ├── dashboard.html
+│   ├── upload.html
+│   ├── result.html
+│   ├── history.html
+│   └── simulation.html
+│
+└── utils/
+    ├── database.py
+    └── feature_extraction.py
+    Flask==3.0.0
+Werkzeug==3.0.1
+pandas==2.1.1
+numpy==1.26.0
+scikit-learn==1.3.1
+opencv-python==4.8.1.78
+joblib==1.3.2
+matplotlib==3.8.0
